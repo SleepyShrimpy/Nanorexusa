@@ -259,16 +259,16 @@ const Hero = ({ navigate }) => {
                         transition={{ duration: 0.8, delay: 0.2 }}
                         className="z-10"
                     >
-                        {/* [MODIFIED] Image path updated */}
-                        <img src="/images/bt_0011_Volt.jpg" alt="NanoRex Volt Bottle" className="w-40 md:w-64 max-w-none" />
+                        {/* [MODIFIED] Image path updated to .png and size increased 4x */}
+                        <img src="/images/bt_0011_Volt.png" alt="NanoRex Volt Bottle" className="w-[40rem] md:w-[64rem] max-w-none" />
                     </motion.div>
                     <motion.div 
                         initial={{ opacity: 0, y: 50, x: -20 }}
                         animate={{ opacity: 1, y: 0, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
                     >
-                        {/* [MODIFIED] Image path updated */}
-                        <img src="/images/bt_0010_Thunder.jpg" alt="NanoRex Thunder Bottle" className="w-44 md:w-72 max-w-none" />
+                        {/* [MODIFIED] Image path updated to .png and size increased 4x */}
+                        <img src="/images/bt_0010_Thunder.png" alt="NanoRex Thunder Bottle" className="w-[44rem] md:w-[72rem] max-w-none" />
                     </motion.div>
                 </div>
             </div>
