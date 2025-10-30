@@ -251,24 +251,24 @@ const Hero = ({ navigate }) => {
                     </motion.div>
                 </div>
                 
-                {/* [MODIFIED] Image Content */}
-                <div className="flex justify-center items-end space-x-[-4rem] md:space-x-[-6rem] md:w-1/2">
+                {/* [MODIFIED] Image Content - Increased size and removed overlap */}
+                <div className="flex justify-center items-end space-x-4 md:space-x-8 md:w-1/2 mt-12 md:mt-0">
                     <motion.div 
                         initial={{ opacity: 0, y: 50, x: 20 }}
                         animate={{ opacity: 1, y: 0, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
                         className="z-10"
                     >
-                        {/* [MODIFIED] Reverted to .jpg and original size */}
-                        <img src="/images/bt_0011_Volt.png" alt="NanoRex Volt Bottle" className="w-40 md:w-64 max-w-none" />
+                        {/* Increased size: w-40 -> w-64, md:w-64 -> md:w-96 */}
+                        <img src="/images/bt_0011_Volt.png" alt="NanoRex Volt Bottle" className="w-64 md:w-96 max-w-none" />
                     </motion.div>
                     <motion.div 
                         initial={{ opacity: 0, y: 50, x: -20 }}
                         animate={{ opacity: 1, y: 0, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
                     >
-                        {/* [MODIFIED] Reverted to .jpg and original size */}
-                        <img src="/images/bt_0010_Thunder.png" alt="NanoRex Thunder Bottle" className="w-44 md:w-72 max-w-none" />
+                        {/* Increased size: w-44 -> w-72, md:w-72 -> md:w-[448px] (w-112) */}
+                        <img src="/images/bt_0010_Thunder.png" alt="NanoRex Thunder Bottle" className="w-72 md:w-[448px] max-w-none" />
                     </motion.div>
                 </div>
             </div>
