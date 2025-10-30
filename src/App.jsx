@@ -211,7 +211,7 @@ const Header = ({ navigate }) => {
     );
 };
 
-// --- 2. Hero Component ---
+// --- 2. Hero Component [MODIFIED] ---
 const Hero = ({ navigate }) => {
     const animProps = useScrollAnimation();
     return (
@@ -220,18 +220,20 @@ const Hero = ({ navigate }) => {
             <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a] to-transparent z-10"></div>
             <div className="absolute -top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#3b82f6]/10 rounded-full blur-[200px] z-0" />
 
-            <div className="container mx-auto px-6 relative z-20 flex flex-col md:flex-row items-center max-w-7xl pt-16 md:pt-24">
-                {/* Text Content */}
-                <div className="md:w-1/2 text-center md:text-left mb-12 md:mb-0">
+            {/* [MODIFIED] Layout changed to flex-col for better image scaling */}
+            <div className="container mx-auto px-6 relative z-20 flex flex-col items-center max-w-7xl pt-16 md:pt-24">
+                
+                {/* [MODIFIED] Text Content - Centered and full-width */}
+                <div className="w-full text-center mb-12 md:mb-0">
                     <motion.div {...animProps}>
                         <h1 className="text-5xl md:text-7xl font-black mb-6">
                             Fuel the <GradientText>Difference</GradientText>
                         </h1>
-                        <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-xl mx-auto md:mx-0">
+                        <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
                             Experience maximum engine performance and protection with our advanced Nano Carbon Crystal technology. 
                             NanoRex awakens your vehicle.
                         </p>
-                        <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                        <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
                             <Button 
                                 as="a" 
                                 href="https://www.amazon.com/s?k=nanorex" 
@@ -251,23 +253,24 @@ const Hero = ({ navigate }) => {
                     </motion.div>
                 </div>
                 
-                {/* [MODIFIED] Image Content - Increased size and removed overlap */}
-                <div className="flex justify-center items-end space-x-4 md:space-x-8 md:w-1/2 mt-12 md:mt-0">
+                {/* [MODIFIED] Image Content - Centered, full-width container, staggered, and larger */}
+                <div className="flex justify-center items-end w-full mt-16 md:mt-20 space-x-[-3rem] md:space-x-[-5rem]">
                     <motion.div 
                         initial={{ opacity: 0, y: 50, x: 20 }}
                         animate={{ opacity: 1, y: 0, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
-                        className="z-10"
+                        // [MODIFIED] z-10 removed, Volt is behind
                     >
-                        {/* Increased size: w-40 -> w-64, md:w-64 -> md:w-96 */}
+                        {/* [MODIFIED] Increased size: w-40 -> w-64, md:w-64 -> md:w-96 */}
                         <img src="/images/bt_0011_Volt.png" alt="NanoRex Volt Bottle" className="w-64 md:w-96 max-w-none" />
                     </motion.div>
                     <motion.div 
                         initial={{ opacity: 0, y: 50, x: -20 }}
                         animate={{ opacity: 1, y: 0, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
+                        className="z-10" // [MODIFIED] Thunder is in front
                     >
-                        {/* Increased size: w-44 -> w-72, md:w-72 -> md:w-[448px] (w-112) */}
+                        {/* [MODIFIED] Increased size: w-44 -> w-72, md:w-72 -> md:w-[448px] */}
                         <img src="/images/bt_0010_Thunder.png" alt="NanoRex Thunder Bottle" className="w-72 md:w-[448px] max-w-none" />
                     </motion.div>
                 </div>
@@ -412,14 +415,14 @@ const AiCalculator = () => {
                     setIsLoading(false);
                     return; // Success
                 } else {
-                     // Check for safety ratings or other reasons for no content
-                    if (data.candidates && data.candidates[0].finishReason !== 'STOP') {
-                         setError(`Calculation blocked due to: ${data.candidates[0].finishReason}. Please adjust your input.`);
-                    } else if (data.promptFeedback && data.promptFeedback.blockReason) {
-                         setError(`Calculation blocked due to: ${data.promptFeedback.blockReason}. Please adjust your input.`);
-                    } else {
+                   // Check for safety ratings or other reasons for no content
+                   if (data.candidates && data.candidates[0].finishReason !== 'STOP') {
+                        setError(`Calculation blocked due to: ${data.candidates[0].finishReason}. Please adjust your input.`);
+                   } else if (data.promptFeedback && data.promptFeedback.blockReason) {
+                        setError(`Calculation blocked due to: ${data.promptFeedback.blockReason}. Please adjust your input.`);
+                   } else {
                         throw new Error("No response text from API, but no block reason provided.");
-                    }
+                   }
                     setIsLoading(false);
                     return;
                 }
@@ -941,13 +944,13 @@ const Credibility = ({ navigate }) => {
                 </div>
 
                 <motion.div {...useScrollAnimation()} className="mt-16">
-                     <Button
-                        onClick={() => navigate('Science')}
-                        className="bg-transparent hover:bg-[#2a2a2a] text-white border border-[#2a2a2a] !text-lg !px-8 !py-4"
-                    >
-                        <BookOpen className="w-5 h-5 mr-2" />
-                        See the Full Science
-                    </Button>
+                       <Button
+                            onClick={() => navigate('Science')}
+                            className="bg-transparent hover:bg-[#2a2a2a] text-white border border-[#2a2a2a] !text-lg !px-8 !py-4"
+                        >
+                            <BookOpen className="w-5 h-5 mr-2" />
+                            See the Full Science
+                        </Button>
                 </motion.div>
             </div>
         </section>
@@ -1554,4 +1557,3 @@ export default function App() {
         </div>
     );
 }
-
