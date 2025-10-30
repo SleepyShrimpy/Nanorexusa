@@ -261,8 +261,8 @@ const Hero = ({ navigate }) => {
                         transition={{ duration: 0.8, delay: 0.2 }}
                         // [MODIFIED] z-10 removed, Volt is behind
                     >
-                        {/* [MODIFIED] Increased size and used placeholder (approx 1.5x larger than before) */}
-                        <img src="https://placehold.co/512x733/1a1a1a/3b82f6?text=NanoRex+Volt" alt="NanoRex Volt Bottle" className="w-96 md:w-[512px] max-w-none" />
+                        {/* [MODIFIED] Reverted to local path with correct .jpg extension */}
+                        <img src="/images/bt_0011_Volt.png" alt="NanoRex Volt Bottle" className="w-96 md:w-[512px] max-w-none" />
                     </motion.div>
                     <motion.div 
                         initial={{ opacity: 0, y: 50, x: -20 }}
@@ -270,8 +270,8 @@ const Hero = ({ navigate }) => {
                         transition={{ duration: 0.8, delay: 0.4 }}
                         className="z-10" // [MODIFIED] Thunder is in front
                     >
-                        {/* [MODIFIED] Increased size and used placeholder (approx 1.5x larger than before) */}
-                        <img src="https://placehold.co/640x900/1a1a1a/ff9900?text=NanoRex+Thunder" alt="NanoRex Thunder Bottle" className="w-112 md:w-[640px] max-w-none" />
+                        {/* [MODIFIED] Reverted to local path with correct .jpg extension */}
+                        <img src="/images/bt_0010_Thunder.png" alt="NanoRex Thunder Bottle" className="w-112 md:w-[640px] max-w-none" />
                     </motion.div>
                 </div>
             </div>
@@ -284,14 +284,14 @@ const Products = () => {
     const products = [
         {
             name: "Volt",
-            image: "https://placehold.co/256x256/1a1a1a/3b82f6?text=Volt+Box", // [MODIFIED] Placeholder
+            image: "/images/bx_0011_Volt.jpg", // [MODIFIED] Reverted to local path
             title: "For Light Vehicles",
             description: "Optimized for sedans, compacts, and gasoline/hybrid engines. Treats up to 5L of oil.",
             specs: "200ml (6.7 fl oz)"
         },
         {
             name: "Thunder",
-            image: "https://placehold.co/256x256/1a1a1a/ff9900?text=Thunder+Box", // [MODIFIED] Placeholder
+            image: "/images/bx_0010_Thunder.jpg", // [MODIFIED] Reverted to local path
             title: "For SUVs & Trucks",
             description: "Heavy-duty formula for SUVs, trucks, and diesel engines. Treats up to 8L of oil.",
             specs: "320ml (10.8 fl oz)"
