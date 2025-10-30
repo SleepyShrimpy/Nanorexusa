@@ -254,15 +254,15 @@ const Hero = ({ navigate }) => {
                 </div>
                 
                 {/* [MODIFIED] Image Content - Centered, full-width container, staggered, and larger */}
-                <div className="flex justify-center items-end w-full mt-16 md:mt-20 space-x-[-3rem] md:space-x-[-5rem]">
+                <div className="flex justify-center items-end w-full mt-16 md:mt-20 space-x-[-8rem] md:space-x-[-12rem]">
                     <motion.div 
                         initial={{ opacity: 0, y: 50, x: 20 }}
                         animate={{ opacity: 1, y: 0, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
                         // [MODIFIED] z-10 removed, Volt is behind
                     >
-                        {/* [MODIFIED] Increased size: w-40 -> w-64, md:w-64 -> md:w-96 */}
-                        <img src="/images/bt_0011_Volt.png" alt="NanoRex Volt Bottle" className="w-64 md:w-96 max-w-none" />
+                        {/* [MODIFIED] Increased size and used placeholder (approx 1.5x larger than before) */}
+                        <img src="https://placehold.co/512x733/1a1a1a/3b82f6?text=NanoRex+Volt" alt="NanoRex Volt Bottle" className="w-96 md:w-[512px] max-w-none" />
                     </motion.div>
                     <motion.div 
                         initial={{ opacity: 0, y: 50, x: -20 }}
@@ -270,8 +270,8 @@ const Hero = ({ navigate }) => {
                         transition={{ duration: 0.8, delay: 0.4 }}
                         className="z-10" // [MODIFIED] Thunder is in front
                     >
-                        {/* [MODIFIED] Increased size: w-44 -> w-72, md:w-72 -> md:w-[448px] */}
-                        <img src="/images/bt_0010_Thunder.png" alt="NanoRex Thunder Bottle" className="w-72 md:w-[448px] max-w-none" />
+                        {/* [MODIFIED] Increased size and used placeholder (approx 1.5x larger than before) */}
+                        <img src="https://placehold.co/640x900/1a1a1a/ff9900?text=NanoRex+Thunder" alt="NanoRex Thunder Bottle" className="w-112 md:w-[640px] max-w-none" />
                     </motion.div>
                 </div>
             </div>
@@ -284,14 +284,14 @@ const Products = () => {
     const products = [
         {
             name: "Volt",
-            image: "/images/bx_0011_Volt.jpg", // Path is correct (.jpg)
+            image: "https://placehold.co/256x256/1a1a1a/3b82f6?text=Volt+Box", // [MODIFIED] Placeholder
             title: "For Light Vehicles",
             description: "Optimized for sedans, compacts, and gasoline/hybrid engines. Treats up to 5L of oil.",
             specs: "200ml (6.7 fl oz)"
         },
         {
             name: "Thunder",
-            image: "/images/bx_0010_Thunder.jpg", // Path is correct (.jpg)
+            image: "https://placehold.co/256x256/1a1a1a/ff9900?text=Thunder+Box", // [MODIFIED] Placeholder
             title: "For SUVs & Trucks",
             description: "Heavy-duty formula for SUVs, trucks, and diesel engines. Treats up to 8L of oil.",
             specs: "320ml (10.8 fl oz)"
@@ -324,15 +324,15 @@ const Products = () => {
                                 </h3>
                                 <p className="text-lg font-bold text-white mb-3">{product.title}</p>
                                 <p className="text-gray-400 mb-6">{product.description}</p>
-                                <Badge className="bg-[#2a2a2a] text-gray-300 mb-6">{product.specs}</Badge>
+                                <Badge className="bg-[#2a2a1a] text-gray-300 mb-6">{product.specs}</Badge>
                                 <Button 
                                     as="a" 
                                     href="https://www.amazon.com/s?k=nanorex" 
                                     target="_blank" 
                                     rel="noopener noreferrer"
-                                    className="bg-[#3b82f6] hover:bg-[#3b82f6]/90 text-white w-full"
+                                    className="bg-[#ff9900] hover:bg-[#ff9900]/90 text-black w-full"
                                 >
-                                    <Rocket className="w-5 h-5 mr-2" />
+                                    <ShoppingCart className="w-5 h-5 mr-2" />
                                     Find on Amazon
                                 </Button>
                             </Card>
@@ -1557,3 +1557,4 @@ export default function App() {
         </div>
     );
 }
+
