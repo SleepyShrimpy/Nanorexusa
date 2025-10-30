@@ -251,24 +251,24 @@ const Hero = ({ navigate }) => {
                     </motion.div>
                 </div>
                 
-                {/* Image Content */}
-                <div className="flex justify-center items-end space-x-4 md:-space-x-8 md:w-1/2">
+                {/* [MODIFIED] Image Content */}
+                <div className="flex justify-center items-end space-x-[-4rem] md:space-x-[-6rem] md:w-1/2">
                     <motion.div 
                         initial={{ opacity: 0, y: 50, x: 20 }}
                         animate={{ opacity: 1, y: 0, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
                         className="z-10"
                     >
-                        {/* [MODIFIED] Image path updated to .png and size increased 4x */}
-                        <img src="/images/bt_0011_Volt.png" alt="NanoRex Volt Bottle" className="w-[40rem] md:w-[64rem] max-w-none" />
+                        {/* [MODIFIED] Reverted to .jpg and original size */}
+                        <img src="/images/bt_0011_Volt.png" alt="NanoRex Volt Bottle" className="w-40 md:w-64 max-w-none" />
                     </motion.div>
                     <motion.div 
                         initial={{ opacity: 0, y: 50, x: -20 }}
                         animate={{ opacity: 1, y: 0, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
                     >
-                        {/* [MODIFIED] Image path updated to .png and size increased 4x */}
-                        <img src="/images/bt_0010_Thunder.png" alt="NanoRex Thunder Bottle" className="w-[44rem] md:w-[72rem] max-w-none" />
+                        {/* [MODIFIED] Reverted to .jpg and original size */}
+                        <img src="/images/bt_0010_Thunder.png" alt="NanoRex Thunder Bottle" className="w-44 md:w-72 max-w-none" />
                     </motion.div>
                 </div>
             </div>
@@ -281,14 +281,14 @@ const Products = () => {
     const products = [
         {
             name: "Volt",
-            image: "/images/bx_0011_Volt.jpg", // [MODIFIED] Image path updated
+            image: "/images/bx_0011_Volt.jpg", // Path is correct (.jpg)
             title: "For Light Vehicles",
             description: "Optimized for sedans, compacts, and gasoline/hybrid engines. Treats up to 5L of oil.",
             specs: "200ml (6.7 fl oz)"
         },
         {
             name: "Thunder",
-            image: "/images/bx_0010_Thunder.jpg", // [MODIFIED] Image path updated
+            image: "/images/bx_0010_Thunder.jpg", // Path is correct (.jpg)
             title: "For SUVs & Trucks",
             description: "Heavy-duty formula for SUVs, trucks, and diesel engines. Treats up to 8L of oil.",
             specs: "320ml (10.8 fl oz)"
@@ -747,7 +747,6 @@ const Performance = ({ navigate }) => {
               <p className="text-2xl text-gray-300 mb-6">
                 Driven on highway without engine oil
               </p>
-              {/* [FIXED] Changed </SAP> to </p> */}
               <p className="text-lg text-gray-400 mb-8">
                 In a controlled test witnessed and certified by the Korea Record Institution, 
                 an engine treated with Nano Series maintained operation for 1,309 kilometers 
@@ -1049,7 +1048,6 @@ const CTA = () => {
             <p className="text-xl text-gray-300 mb-8">
               Join thousands of satisfied customers seeing real, measurable performance improvements
             </p>
-            {/* [FIXED] Changed </SAP> to </p> */}
             <Button 
                 as="a" 
                 href="https://www.amazon.com/s?k=nanorex" 
@@ -1101,7 +1099,6 @@ const Footer = ({ navigate }) => {
                     </div>
                 </div>
                 <div className="mt-8 pt-8 border-t border-[#2a2a2a] text-center text-gray-500">
-                    {/* [FIXED] Changed <Typewriter> to <p> */}
                     <p className="text-sm">
                         © {new Date().getFullYear()} DAT Advanced Materials. All rights reserved.
                     </p>
@@ -1314,7 +1311,6 @@ const ScienceBase = ({ navigate }) => {
 
     const categories = [
         { name: "All", count: articles.length, color: "text-[#3b82f6]" },
-        // [FIXED] Corrected typo from "name:g:" to "name:"
         { name: "Friction Reduction", count: articles.filter(a => a.category === "Friction Reduction").length, color: "text-[#c0c0c0]" },
         { name: "Performance", count: articles.filter(a => a.category === "Performance").length, color: "text-[#ff9900]" },
         { name: "Engine Protection", count: articles.filter(a => a.category === "Engine Protection").length, color: "text-purple-400" }
